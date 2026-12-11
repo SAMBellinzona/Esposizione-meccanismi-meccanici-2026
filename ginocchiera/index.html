@@ -7,7 +7,7 @@
 <meta name="description" content="Come funziona il meccanismo a ginocchiera: animazione interattiva e spiegazione.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="../assets/stile.css?v=4">
+<link rel="stylesheet" href="../assets/stile.css?v=5">
 </head>
 <body>
 <nav class="topbar" aria-label="Navigazione">
@@ -17,6 +17,13 @@
   <a class="tab" href="../meccanismi/" aria-label="Tutti i meccanismi">Tutti</a>
 </nav>
 <main class="m3d view" id="modello">
+<section class="vbox">
+  <span class="eyebrow">Video di presentazione</span>
+  <h1 class="vtitle">Meccanismo a ginocchiera</h1>
+  <p class="by">Progetto di <b>Sam Schillerwein</b></p>
+  <video controls playsinline preload="metadata" poster="video_poster.jpg"><source src="video.mp4" type="video/mp4">Il tuo browser non riesce a riprodurre il video.</video>
+  <p class="vnext">↓ Sotto trovi il modello 3D da muovere col dito</p>
+</section>
 <div class="app" style="min-height:560px">
   <div class="stage3" id="stage3" style="min-height:360px">
     <div class="loadmsg" id="loadmsg">Caricamento del modello 3D…</div>
@@ -74,7 +81,7 @@
 <main class="page view" id="spiega" hidden>
 
   <header class="hero">
-    <span class="eyebrow">Meccanismo a ginocchiera</span>
+    <span class="eyebrow">Video di presentazione</span>
     <h1>Una piccola spinta,<br><span>una forza enorme</span></h1>
     <p>Trascina la leva e guarda crescere la forza sul punzone.</p>
     <p class="by">Pagina di <b>Sam Schillerwein</b></p>

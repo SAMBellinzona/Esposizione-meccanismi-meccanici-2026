@@ -283,3 +283,11 @@ section h2{ font-size:22px; margin-bottom:6px; }
 .m3d .pad3 button.on{ background:var(--bar-accent); color:#fff; }
 .m3d .msg3{ position:absolute; right:16px; top:16px; font:600 13px Inter, sans-serif; color:#fff; background:#e0493e; padding:7px 12px; border-radius:99px; opacity:0; transition:opacity .2s; pointer-events:none; }
 .m3d .msg3.good{ background:#16a36a; } .m3d .msg3.show{ opacity:1; }
+
+/* video di presentazione in cima alla pagina */
+.vbox{ max-width:980px; margin:0 auto; padding:30px 16px 22px; text-align:center; }
+.vbox .vtitle{ font-size:clamp(28px,7vw,42px); font-weight:800; line-height:1.1; margin:12px 0 6px; text-wrap:balance; }
+.vbox .by{ margin:0 0 18px; font-size:13.5px; color:var(--cx-muted); }
+.vbox .by b{ color:var(--cx-ink); }
+.vbox video{ display:block; width:100%; aspect-ratio:16/9; background:#0b1622; border-radius:16px; box-shadow:0 14px 40px rgba(16,32,56,.22); }
+.vbox .vnext{ margin:16px 0 0; font-size:14px; color:var(--cx-muted); }
