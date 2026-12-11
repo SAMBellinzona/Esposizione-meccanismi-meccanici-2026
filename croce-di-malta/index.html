@@ -12,11 +12,11 @@
 <body>
 <nav class="topbar" aria-label="Navigazione">
   <a class="brand" href="../meccanismi/">Meccanismi<small>Open Day SAM</small></a>
-  <button class="tab on" type="button" data-view="modello" aria-selected="true">Il modello 3D</button>
-  <button class="tab" type="button" data-view="spiega" aria-selected="false">Come funziona</button>
+  <button class="tab on" type="button" data-view="spiega" aria-selected="true">Come funziona</button>
+  <button class="tab" type="button" data-view="modello" aria-selected="false">Il modello 3D</button>
   <a class="tab" href="../meccanismi/" aria-label="Tutti i meccanismi">Tutti</a>
 </nav>
-<main class="m3d view" id="modello">
+<main class="m3d view" id="modello" hidden>
 <div class="app" style="min-height:560px">
   <div class="stage3" id="stage3" style="min-height:360px">
     <div class="loadmsg" id="loadmsg">Caricamento del modello 3D…</div>
@@ -60,10 +60,10 @@
 </div>
 
 </main>
-<main class="page view" id="spiega" hidden>
+<main class="page view" id="spiega">
 
   <header class="hero">
-    <span class="eyebrow">Video di presentazione</span>
+    <span class="eyebrow">Meccanismo di Ginevra · croce di Malta</span>
     <h1>Un giro continuo,<br><span>un passo alla volta</span></h1>
     <p>Trascina la ruota motrice e guarda la croce avanzare a scatti.</p>
     <p class="by">Pagina di <b>Julian Fenaroli</b></p>
@@ -571,7 +571,7 @@ updateCross(); requestAnimationFrame(loop);
     window.scrollTo(0, 0);
   }
   tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.view)));
-  if (location.hash === '#spiega') show('spiega');
+  if (location.hash === '#modello') show('modello');
 })();
 </script>
 </body>

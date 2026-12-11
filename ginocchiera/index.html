@@ -12,18 +12,11 @@
 <body>
 <nav class="topbar" aria-label="Navigazione">
   <a class="brand" href="../meccanismi/">Meccanismi<small>Open Day SAM</small></a>
-  <button class="tab on" type="button" data-view="modello" aria-selected="true">Il modello 3D</button>
-  <button class="tab" type="button" data-view="spiega" aria-selected="false">Come funziona</button>
+  <button class="tab on" type="button" data-view="spiega" aria-selected="true">Come funziona</button>
+  <button class="tab" type="button" data-view="modello" aria-selected="false">Il modello 3D</button>
   <a class="tab" href="../meccanismi/" aria-label="Tutti i meccanismi">Tutti</a>
 </nav>
-<main class="m3d view" id="modello">
-<section class="vbox">
-  <span class="eyebrow">Video di presentazione</span>
-  <h1 class="vtitle">Meccanismo a ginocchiera</h1>
-  <p class="by">Progetto di <b>Sam Schillerwein</b></p>
-  <video controls playsinline preload="metadata" poster="video_poster.jpg"><source src="video.mp4" type="video/mp4">Il tuo browser non riesce a riprodurre il video.</video>
-  <p class="vnext">↓ Sotto trovi il modello 3D da muovere col dito</p>
-</section>
+<main class="m3d view" id="modello" hidden>
 <div class="app" style="min-height:560px">
   <div class="stage3" id="stage3" style="min-height:360px">
     <div class="loadmsg" id="loadmsg">Caricamento del modello 3D…</div>
@@ -78,14 +71,18 @@
 </div>
 
 </main>
-<main class="page view" id="spiega" hidden>
+<main class="page view" id="spiega">
 
   <header class="hero">
-    <span class="eyebrow">Video di presentazione</span>
+    <span class="eyebrow">Meccanismo a ginocchiera</span>
     <h1>Una piccola spinta,<br><span>una forza enorme</span></h1>
     <p>Trascina la leva e guarda crescere la forza sul punzone.</p>
     <p class="by">Pagina di <b>Sam Schillerwein</b></p>
   </header>
+
+  <div class="pvid">
+    <video controls playsinline preload="metadata" poster="video_poster.jpg"><source src="video.mp4" type="video/mp4">Il tuo browser non riesce a riprodurre il video.</video>
+  </div>
 
   <div class="stage" id="stage">
 <div class="phase-bar" id="phases">
@@ -703,7 +700,7 @@ requestAnimationFrame(loop);
     window.scrollTo(0, 0);
   }
   tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.view)));
-  if (location.hash === '#spiega') show('spiega');
+  if (location.hash === '#modello') show('modello');
 })();
 </script>
 </body>

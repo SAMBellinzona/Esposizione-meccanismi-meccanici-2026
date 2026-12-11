@@ -91,13 +91,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-display);font-siz
 .car .btn.run{background:transparent;color:var(--accent)}
 .car .led{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin-right:8px;vertical-align:1px}
 .car .btn.run .led{background:var(--n-sol);box-shadow:0 0 0 3px color-mix(in srgb,var(--n-sol) 30%,transparent)}
-.car .vbox{max-width:980px;margin:0 auto;padding:30px 16px 22px;text-align:center}
-.car .vbox .veb{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:5px 12px;border-radius:99px}
-.car .vbox h1{font-size:clamp(28px,7vw,42px);font-weight:800;margin:12px 0 6px}
-.car .vbox .by{margin:0 0 18px;font-size:13.5px;color:var(--muted)}
-.car .vbox .by b{color:var(--ink)}
-.car .vbox video{display:block;width:100%;aspect-ratio:16/9;background:#0b1622;border-radius:16px;box-shadow:0 14px 40px rgba(16,32,56,.22)}
-.car .vbox .vnext{margin:16px 0 0;font-size:14px;color:var(--muted)}
+.cx .pvid{width:min(880px,calc(100vw - 32px));margin:6px 0 26px 50%;transform:translateX(-50%)}
+.cx .pvid video{display:block;width:100%;aspect-ratio:16/9;background:#0b1622;border-radius:16px;box-shadow:0 14px 40px rgba(16,32,56,.22)}
 @media (max-width:820px){.car .app{flex-direction:column;height:auto}
 .car .stage{height:62vh;min-height:360px;flex:none}
 .car .panel{width:auto;border-left:0;border-top:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -271,18 +266,11 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-display);font-siz
 
 <nav class="tabs" role="tablist" aria-label="Sezioni">
   <span class="brand">Carillon a camme</span>
-  <button class="tab" role="tab" id="tab-carillon" aria-controls="carillon" aria-selected="true" data-view="carillon" type="button">Il carillon</button>
-  <button class="tab" role="tab" id="tab-camma" aria-controls="camma" aria-selected="false" data-view="camma" type="button">Come funziona una camma</button>
+  <button class="tab" role="tab" id="tab-camma" aria-controls="camma" aria-selected="true" data-view="camma" type="button">Come funziona una camma</button>
+  <button class="tab" role="tab" id="tab-carillon" aria-controls="carillon" aria-selected="false" data-view="carillon" type="button">Il carillon</button>
   <a class="tablink" href="meccanismi/">Tutti i meccanismi</a>
 </nav>
-<main class="view car" id="carillon" role="tabpanel" aria-labelledby="tab-carillon">
-<section class="vbox">
-  <span class="veb">Video di presentazione</span>
-  <h1>Carillon a camme</h1>
-  <p class="by">Progetto di <b>Davide Hernandez</b></p>
-  <video controls playsinline preload="metadata" poster="video/camma_poster.jpg"><source src="video/camma.mp4" type="video/mp4">Il tuo browser non riesce a riprodurre il video.</video>
-  <p class="vnext">↓ Sotto trovi il carillon 3D da far suonare</p>
-</section>
+<main class="view car" id="carillon" role="tabpanel" aria-labelledby="tab-carillon" hidden>
 <div class="app">
   <div class="stage" id="stage">
     <div class="loadmsg" id="loadmsg">Caricamento del modello 3D…</div>
@@ -345,7 +333,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-display);font-siz
   </aside>
 </div>
 </main>
-<main class="view cx" id="camma" role="tabpanel" aria-labelledby="tab-camma" hidden>
+<main class="view cx" id="camma" role="tabpanel" aria-labelledby="tab-camma">
 <div class="page">
 
   <header class="hero">
@@ -353,6 +341,10 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-display);font-siz
     <h1>Un giro diventa<br><span>su e giù</span></h1>
     <p>Trascina la camma col dito e guarda cosa succede.</p>
   </header>
+
+  <div class="pvid">
+    <video controls playsinline preload="metadata" poster="video/camma_poster.jpg"><source src="video/camma.mp4" type="video/mp4">Il tuo browser non riesce a riprodurre il video.</video>
+  </div>
 
   <div class="stage" id="cxStage">
     <div class="mode-row">
@@ -1297,7 +1289,7 @@ requestAnimationFrame(frame);
     document.dispatchEvent(new CustomEvent("vista",{detail:v}));
   }
   tabs.forEach(t=>t.addEventListener("click",()=>show(t.dataset.view)));
-  if(location.hash==="#camma") show("camma");
+  if(location.hash==="#carillon") show("carillon");
 })();
 </script>
 
