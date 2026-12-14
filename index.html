@@ -20,13 +20,16 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-display);font-siz
 .tablink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .view{flex:1;min-height:0;overflow-y:auto}
 .cx{background:var(--cx-bg)}
-.tabs .logo{flex:none;display:flex;align-items:center;height:52px;padding:6px 11px;background:#fff;border:1px solid var(--line);border-radius:9px;margin-right:4px}
-.tabs .logo img{display:block;height:38px;width:auto}
+.tabs{position:relative;z-index:5}
+.tabs .logo{display:flex;justify-content:center}
+.tabs .logo img{display:block;height:38px;width:auto;box-sizing:content-box;padding:6px 11px;background:#fff;border:1px solid var(--line);border-radius:9px}
+@media (min-width:1001px){.tabs{min-height:68px}.tabs .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}}
+@media (max-width:1000px){.tabs .logo{order:-1;flex-basis:100%;padding-bottom:2px}}
 .cx .page{position:relative;isolation:isolate}
 .cx .page::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(assets/logo_cpt_grande.png) center 58%/min(82vw,820px) auto no-repeat;opacity:.07}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cx .page::before{filter:invert(1) hue-rotate(180deg);opacity:.09}}
 :root[data-theme="dark"] .cx .page::before{filter:invert(1) hue-rotate(180deg);opacity:.09}
-@media (max-width:480px){ .tabs .brand{flex:1 0 calc(100% - 140px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .tabs .logo{height:46px;padding:5px 10px} .tabs .logo img{height:33px} }
+@media (max-width:480px){ .tabs .brand{width:100%} .tabs .logo img{height:34px;padding:5px 10px} }
 :root{
   --bg:#e6ebf2; --stage-top:#f3f6fa; --stage-bot:#c9d3e0;
   --panel:#f8fafc; --ink:#18202c; --muted:#5a6676; --line:#d3dae4;
