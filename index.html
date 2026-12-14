@@ -20,7 +20,9 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-display);font-siz
 .tablink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .view{flex:1;min-height:0;overflow-y:auto}
 .cx{background:var(--cx-bg)}
-@media (max-width:480px){ .tabs .brand{width:100%} }
+.tabs .logo{flex:none;display:flex;align-items:center;height:40px;padding:5px 9px;background:#fff;border:1px solid var(--line);border-radius:9px;margin-right:4px}
+.tabs .logo img{display:block;height:28px;width:auto}
+@media (max-width:480px){ .tabs .brand{flex:1 0 calc(100% - 120px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis} .tabs .logo{height:36px;padding:4px 8px} .tabs .logo img{height:26px} }
 :root{
   --bg:#e6ebf2; --stage-top:#f3f6fa; --stage-bot:#c9d3e0;
   --panel:#f8fafc; --ink:#18202c; --muted:#5a6676; --line:#d3dae4;
@@ -265,6 +267,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--f-display);font-siz
 </style>
 
 <nav class="tabs" role="tablist" aria-label="Sezioni">
+  <a class="logo" href="meccanismi/" aria-label="Tutti i meccanismi"><img src="assets/logo_cpt.png" alt="CPT Bellinzona" width="72" height="28"></a>
   <span class="brand">Carillon a camme</span>
   <button class="tab" role="tab" id="tab-camma" aria-controls="camma" aria-selected="true" data-view="camma" type="button">Come funziona una camma</button>
   <button class="tab" role="tab" id="tab-carillon" aria-controls="carillon" aria-selected="false" data-view="carillon" type="button">Il carillon</button>

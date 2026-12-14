@@ -33,6 +33,8 @@ img{ max-width:100%; }
   font-family:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
 }
 .topbar .brand{ font-weight:700; font-size:16px; color:var(--bar-ink); text-decoration:none; margin-right:auto; letter-spacing:-.01em; }
+.topbar .logo{ flex:none; display:flex; align-items:center; height:40px; padding:5px 9px; background:#fff; border:1px solid var(--bar-line); border-radius:9px; margin-right:4px; }
+.topbar .logo img{ display:block; height:28px; width:auto; }
 .topbar .brand small{ color:var(--bar-muted); font-weight:600; font-size:13px; margin-left:6px; }
 .topbar a.tab{ color:var(--bar-muted); font-weight:600; font-size:14px; text-decoration:none; padding:7px 12px; border-radius:8px; }
 .topbar a.tab.on{ background:var(--bar-accent); color:#fff; }
@@ -231,7 +233,7 @@ section h2{ font-size:22px; margin-bottom:6px; }
 .topbar button.tab{ appearance:none; border:0; background:transparent; cursor:pointer; color:var(--bar-muted); font:600 14px "IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif; padding:7px 12px; border-radius:8px; }
 .topbar button.tab.on{ background:var(--bar-accent); color:#fff; }
 .topbar button.tab:focus-visible{ outline:2px solid var(--bar-accent); outline-offset:2px; }
-@media (max-width:480px){ .topbar{ flex-wrap:wrap; } .topbar .brand{ width:100%; } }
+@media (max-width:480px){ .topbar{ flex-wrap:wrap; } .topbar .brand{ flex:1 0 calc(100% - 120px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .topbar .logo{ height:36px; padding:4px 8px; } .topbar .logo img{ height:26px; } }
 
 /* vista 3D: stessa impostazione del carillon (palco a sinistra, pannello a destra) */
 .m3d .app{ display:flex; height:calc(100vh - 53px); min-height:560px; }
